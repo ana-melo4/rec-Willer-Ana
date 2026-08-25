@@ -1,8 +1,10 @@
 import express from 'express';
-import prisma from './database.js';
+import {prisma} from '.lib/prisma.ts';
+import cors from 'cors';
 
 const app = express();
 app.use(express.json());
+app.use(cors());
 
 app.post('/medicos', async (req, res) => {
   try {
